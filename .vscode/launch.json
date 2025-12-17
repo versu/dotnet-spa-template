@@ -1,0 +1,24 @@
+{
+  "configurations": [
+    {
+      "name": "WebApp Local Debug",
+      "type": "dotnet",
+      "request": "launch",
+      "projectPath": "${workspaceFolder}\\src\\TemplateCompany.TemplateProject.Web\\TemplateCompany.TemplateProject.Web.csproj",
+      "launchConfigurationId": "TargetFramework=;Local"
+    },
+    {
+      "name": "BackgroundJobServer Local Debug",
+      "type": "dotnet",
+      "request": "launch",
+      "projectPath": "${workspaceFolder}\\src\\TemplateCompany.TemplateProject.BackgroundJobServer\\TemplateCompany.TemplateProject.BackgroundJobServer.csproj",
+      "launchConfigurationId": "TargetFramework=;Local"
+    },
+    {
+      "name": "Attach to WebApp",
+      "type": "coreclr",
+      "request": "attach",
+      "processName": "TemplateCompany.TemplateProject.Web"
+    }
+  ]
+}

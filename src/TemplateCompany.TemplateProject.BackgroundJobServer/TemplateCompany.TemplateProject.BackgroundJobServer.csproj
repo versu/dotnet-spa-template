@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Hangfire" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Binder" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TemplateCompany.TemplateProject.BackgroundJob\TemplateCompany.TemplateProject.BackgroundJob.csproj" />
+    <ProjectReference Include="..\TemplateCompany.TemplateProject.Hangfire\TemplateCompany.TemplateProject.Hangfire.csproj" />
+    <ProjectReference Include="..\TemplateCompany.TemplateProject.Infrastructure\TemplateCompany.TemplateProject.Infrastructure.csproj" />
+    <ProjectReference Include="..\TemplateCompany.TemplateProject.Logging\TemplateCompany.TemplateProject.Logging.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="../sharedsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="../sharedsettings.Development.json" Condition="$(EnvironmentName) == 'Development'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="../sharedsettings.Production.json" Condition="$(EnvironmentName) == 'Production'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
+  <Target Name="CustomAfterPublish" AfterTargets="AfterPublish">
+    <Exec Command="powershell.exe -File ./_scripts/post-build.ps1 -Configuration $(Configuration) -Env $(EnvironmentName) -OutputPath $(MSBuildProjectDirectory)\$(PublishDir) -DeployEnv $(DeployEnv)" />
+  </Target>
+
+</Project>

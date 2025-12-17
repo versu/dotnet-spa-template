@@ -1,0 +1,17 @@
+{
+  //#if (db == sqlserver)
+  "ConnectionStrings": {
+    "DefaultConnection": "Addr=127.0.0.1,1434; database=RRV7Playground; user id=sa; password=test123!; TrustServerCertificate=True;",
+    //#if (useJobWorker)
+    "HangfireConnection": "Addr=127.0.0.1,1434; database=RRV7Playground; user id=sa; password=test123!; TrustServerCertificate=True;"
+    //#endif
+  }
+  //#elseif (db == postgres)
+  "ConnectionStrings": {
+    "DefaultConnection": "Host=127.0.0.1; Port=5433; Database=RRV7Playground; Username=admin; Password=test123!;",
+    //#if (useJobWorker)
+    "HangfireConnection": "Host=127.0.0.1; Port=5433; Database=RRV7Playground; Username=admin; Password=test123!;"
+    //#endif
+  }
+  //#endif
+}

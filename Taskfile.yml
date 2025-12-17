@@ -1,0 +1,156 @@
+# https://taskfile.dev
+
+version: "3"
+
+vars:
+  GREETING: Hello, World!
+
+tasks:
+  # ----------------------------------------------------------------------
+  # Solution
+  # ----------------------------------------------------------------------
+  build:
+    desc: ソリューションをビルド(clean + build = rebuild)します
+    cmds:
+      - dotnet msbuild -t:Rebuild
+
+  format:
+    desc: コードフォーマットを実行します（変更は行いません）
+    cmds:
+      - dotnet format --verify-no-changes
+
+  format:fix:
+    desc: コードフォーマットを実行します（変更を行います）
+    cmds:
+      - dotnet format --verbosity normal
+
+  # ----------------------------------------------------------------------
+  # Web API
+  # ----------------------------------------------------------------------
+  dev:web:
+    desc: Webアプリを実行します
+    cmds:
+      - dotnet watch --launch-profile Local
+    dir: ./src/TemplateCompany.TemplateProject.Web
+
+  dev:web:nobuild:
+    desc: Webアプリをビルドせずに実行します
+    cmds:
+      - dotnet run --no-build --launch-profile Local
+    dir: ./src/TemplateCompany.TemplateProject.Web
+
+  # ----------------------------------------------------------------------
+  # Background Job Server
+  # ----------------------------------------------------------------------
+  dev:jobserver:
+    desc: BackgroundJobServerを実行します
+    cmds:
+      - dotnet watch --launch-profile Local
+    dir: ./src/TemplateCompany.TemplateProject.BackgroundJobServer
+
+  dev:jobserver:nobuild:
+    desc: BackgroundJobServerをビルドせずに実行します
+    cmds:
+      - dotnet run --no-build --launch-profile Local
+    dir: ./src/TemplateCompany.TemplateProject.BackgroundJobServer
+
+  # ----------------------------------------------------------------------
+  # Frontend
+  # ----------------------------------------------------------------------
+  dev:fe:
+    desc: フロントエンドサーバーを実行します
+    dir: ./src/TemplateCompany.TemplateProject.Web/ClientApp
+    cmds:
+      - npm run dev
+
+  build:fe:
+    desc: フロントエンドをビルドします
+    dir: ./src/TemplateCompany.TemplateProject.Web/ClientApp
+    cmds:
+      - npm run build
+
+  typecheck:fe:
+    desc: フロントエンドにtscによるタイプチェックを実行します
+    dir: ./src/TemplateCompany.TemplateProject.Web/ClientApp
+    cmds:
+      - npm run typecheck
+
+  gen-fe-apiclient:
+    desc: フロントエンドのapiclientを生成します
+    dir: ./src/TemplateCompany.TemplateProject.Web/ClientApp
+    cmds:
+      - npx orval --config ./orval.config.cjs
+
+  gen-fe-apiclient:all:
+    desc: openapi-specからフロントエンドのapiclientの生成までを行います
+    cmds:
+      - task: gen-spec
+      - task: gen-fe-apiclient
+
+  # ----------------------------------------------------------------------
+  # OpenAPI Spec Generation
+  # ----------------------------------------------------------------------
+  gen-spec:
+    desc: openapi-specを生成します
+    dir: ./src/TemplateCompany.TemplateProject.Web
+    cmds:
+      - dotnet build && dotnet swagger tofile --output ClientApp/openapi-spec.json bin/Debug/net9.0/TemplateCompany.TemplateProject.Web.dll v1
+
+  # ----------------------------------------------------------------------
+  # Migration (Entity Framework)
+  # ----------------------------------------------------------------------
+  migration:add:
+    desc: マイグレーションを作成します
+    dir: ./src
+    cmds:
+      - dotnet ef migrations add {{.migrationName}} -s TemplateCompany.TemplateProject.Web -p TemplateCompany.TemplateProject.Infrastructure -o Database/Migrations
+    env:
+      ASPNETCORE_ENVIRONMENT: Local
+
+  migration:update:
+    desc: マイグレーションを実行します
+    dir: ./src
+    cmds:
+      - dotnet ef database update -s TemplateCompany.TemplateProject.Web -p TemplateCompany.TemplateProject.Infrastructure -- seed
+    env:
+      ASPNETCORE_ENVIRONMENT: Local
+
+  migration:remove:
+    desc: 直前のマイグレーションを取り消します
+    dir: ./src
+    cmds:
+      - dotnet ef migrations remove -s TemplateCompany.TemplateProject.Web -p TemplateCompany.TemplateProject.Infrastructure
+    env:
+      ASPNETCORE_ENVIRONMENT: Local
+
+  migration:update:to:
+    desc: 任意のマイグレーションに移行します。過去のマイグレーションを指定した場合は、指定したマイグレーションまでロールバックします
+    dir: ./src
+    cmds:
+      - dotnet ef database update {{.migrationName}} -s TemplateCompany.TemplateProject.Web -p TemplateCompany.TemplateProject.Infrastructure
+    env:
+      ASPNETCORE_ENVIRONMENT: Local
+
+  migration:script:
+    desc: 任意のマイグレーションに移行するためのSQLスクリプトを生成します。ステージング・本番環境へのデプロイ時に使用します
+    dir: ./src
+    cmds:
+      - dotnet ef migrations script --idempotent -s TemplateCompany.TemplateProject.Web -p TemplateCompany.TemplateProject.Infrastructure -o ./publish/{{ now | date "2006.01.02" }}/migration.sql
+    env:
+      ASPNETCORE_ENVIRONMENT: Local
+
+  migration:list:
+    desc: マイグレーションの一覧を表示します
+    dir: ./src
+    cmds:
+      - dotnet ef migrations list -p TemplateCompany.TemplateProject.Infrastructure -s TemplateCompany.TemplateProject.Web --no-build
+    env:
+      ASPNETCORE_ENVIRONMENT: Local
+
+  migration:rollback:
+    desc: 任意のマイグレーションまでロールバックします
+    dir: ./src
+    cmds:
+      - powershell ./scripts/rollback-migration/rollback-migration.ps1 -MigrationName "{{.migrationName}}" -ProjectPath "./src/TemplateCompany.TemplateProject.Infrastructure" -StartupProject "./src/TemplateCompany.TemplateProject.Web"
+    env:
+      ASPNETCORE_ENVIRONMENT: Local

@@ -1,0 +1,37 @@
+<Project>
+
+  <!-- プロジェクト全体に適用する共通設定 -->
+  <!--
+    このファイルはビルド前の設定を定義するものであり、
+    ソリューション内のすべてのプロジェクトに適用されます。
+    設定内容は主に以下を含みます:
+    - C# 言語バージョン
+    - 静的解析や警告の設定
+    - デバッグおよびリリースのビルド設定
+    必要に応じて Directory.Build.targets と分離して運用してください。
+  -->
+
+  <!-- C# の言語バージョンと基本設定 -->
+  <PropertyGroup>
+    <!-- Nullable参照型を有効化。null 安全性を強制します。 -->
+    <Nullable>enable</Nullable>
+    <!-- 暗黙的な using ディレクティブを有効化。共通名前空間を自動でインポートします。 -->
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- 現在使用している .NET SDK がサポートする最新の C# 言語バージョンを使用します -->
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <!-- コンパイラと静的解析の警告設定 -->
+  <PropertyGroup>
+    <!-- 決定論的ビルドを有効化。入力（ソースコード、依存関係など）が同一であれば、常に同じバイナリが生成されます。
+      これにより、ビルド結果の再現性が向上し、キャッシュの利用効率やデバッグの信頼性が高まります。 -->
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <!-- dotnet format コマンドの設定 -->
+  <PropertyGroup>
+    <!-- dotnet format コマンドで自動生成ファイルをフォーマット対象から除外 -->
+    <FormatOptions>--include-generated false</FormatOptions>
+  </PropertyGroup>
+
+</Project>

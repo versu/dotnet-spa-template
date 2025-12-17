@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <SpaRoot>ClientApp/</SpaRoot>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Microsoft.AspNetCore.SpaServices" />
+    <PackageReference Include="Microsoft.AspNetCore.SpaServices.Extensions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TemplateCompany.TemplateProject.Infrastructure\TemplateCompany.TemplateProject.Infrastructure.csproj" />
+    <ProjectReference Include="..\TemplateCompany.TemplateProject.Logging\TemplateCompany.TemplateProject.Logging.csproj" />
+    <ProjectReference Include="..\TemplateCompany.TemplateProject.OpenApi\TemplateCompany.TemplateProject.OpenApi.csproj" />
+    <ProjectReference Include="..\TemplateCompany.TemplateProject.Usecase\TemplateCompany.TemplateProject.Usecase.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="../sharedsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="../sharedsettings.Development.json" Condition="$(EnvironmentName) == 'Development'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="../sharedsettings.Production.json" Condition="$(EnvironmentName) == 'Production'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
+  <Target Name="CustomAfterPublish" AfterTargets="AfterPublish">
+    <Exec Command="powershell.exe -File ./_scripts/post-publish.ps1 -Configuration $(Configuration) -Env $(EnvironmentName) -OutputPath $(MSBuildProjectDirectory)\$(PublishDir)" />
+  </Target>
+
+</Project>
