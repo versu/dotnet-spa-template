@@ -54,6 +54,11 @@ dotnet new dotnet-spa -n {MyCompany.MyProject} --DBName={DatabaseName} --Project
 
 ## 使用可能なオプション
 
+```bash
+// 使用可能なオプションの確認
+dotnet new dotnet-spa -h
+```
+
 | オプション   | 値                     | デフォルト値 | 使用例              | 説明    |
 | ------------ | ---------------------- | ------------ | ------------------- | --- |
 | db           | sqlserver</br>postgres | postgres     | --db=sqlserver      | 使用するDBを選択します    |

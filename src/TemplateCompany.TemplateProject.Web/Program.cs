@@ -59,11 +59,13 @@ builder.Services.AddAuth(env.EnvironmentName);
 
 var app = builder.Build();
 
+#if (useWebfrontBasePath)
 /*
  * base path を変更するための設定
  * UseRoutingもセットで呼び出す必要がある。
  */
 app.UsePathBase(new PathString(builder.Configuration.GetSection("BaseConfig").GetValue<string>("BasePath") ?? string.Empty));
+#endif
 app.UseRouting();
 
 // Configure the HTTP request pipeline.

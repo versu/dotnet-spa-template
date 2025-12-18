@@ -48,6 +48,34 @@
       "datatype": "boolean",
       "defaultValue": "false",
       "description": "Use Hangfire job worker"
+    },
+    "useWebfrontBasePath": {
+      "type": "parameter",
+      "datatype": "boolean",
+      "defaultValue": "false",
+      "description": "Web front でbase path を使用するか"
+    },
+    "webfrontBasePath": {
+      "type": "parameter",
+      "datatype": "string",
+      "defaultValue": "sample-app",
+      "replaces": "webfrontBasePath",
+      "description": "Web front の base path",
+      "isEnabled": "useWebfrontBasePath"
+    },
+    "useAdminBasePath": {
+      "type": "parameter",
+      "datatype": "boolean",
+      "defaultValue": "false",
+      "description": "Admin でbase path を使用するか"
+    },
+    "adminBasePath": {
+      "type": "parameter",
+      "datatype": "string",
+      "defaultValue": "sample-admin",
+      "replaces": "adminBasePath",
+      "description": "Admin の base path",
+      "isEnabled": "useAdminBasePath"
     }
   },
   "sources": [
@@ -90,6 +118,20 @@
       "args": {
         "executable": "pwsh",
         "args": "-ExecutionPolicy Bypass -File setup-frontend.ps1"
+      }
+    },
+    {
+      "actionId": "3A7C4B45-1F5D-4A30-959A-51B88E82B5D2",
+      "description": "Setup admin frontend SPA template",
+      "manualInstructions": [
+        {
+          "text": "Navigate to your {ProjectName}.Admin directory and run: git clone https://github.com/versu/frontend-spa-template.git ClientApp"
+        }
+      ],
+      "continueOnError": true,
+      "args": {
+        "executable": "pwsh",
+        "args": "-ExecutionPolicy Bypass -File setup-admin-frontend.ps1"
       }
     }
   ]

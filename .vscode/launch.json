@@ -8,12 +8,21 @@
       "launchConfigurationId": "TargetFramework=;Local"
     },
     {
+      "name": "Admin Local Debug",
+      "type": "dotnet",
+      "request": "launch",
+      "projectPath": "${workspaceFolder}\\src\\TemplateCompany.TemplateProject.Admin\\TemplateCompany.TemplateProject.Admin.csproj",
+      "launchConfigurationId": "TargetFramework=;Local"
+    },
+    //#if (useJobWorker)
+    {
       "name": "BackgroundJobServer Local Debug",
       "type": "dotnet",
       "request": "launch",
       "projectPath": "${workspaceFolder}\\src\\TemplateCompany.TemplateProject.BackgroundJobServer\\TemplateCompany.TemplateProject.BackgroundJobServer.csproj",
       "launchConfigurationId": "TargetFramework=;Local"
     },
+    //#endif
     {
       "name": "Attach to WebApp",
       "type": "coreclr",

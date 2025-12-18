@@ -25,7 +25,7 @@ tasks:
       - dotnet format --verbosity normal
 
   # ----------------------------------------------------------------------
-  # Web API
+  # Web(Backend)
   # ----------------------------------------------------------------------
   dev:web:
     desc: Webアプリを実行します
@@ -39,23 +39,14 @@ tasks:
       - dotnet run --no-build --launch-profile Local
     dir: ./src/TemplateCompany.TemplateProject.Web
 
-  # ----------------------------------------------------------------------
-  # Background Job Server
-  # ----------------------------------------------------------------------
-  dev:jobserver:
-    desc: BackgroundJobServerを実行します
+  gen-spec:
+    desc: openapi-specを生成します
+    dir: ./src/TemplateCompany.TemplateProject.Web
     cmds:
-      - dotnet watch --launch-profile Local
-    dir: ./src/TemplateCompany.TemplateProject.BackgroundJobServer
-
-  dev:jobserver:nobuild:
-    desc: BackgroundJobServerをビルドせずに実行します
-    cmds:
-      - dotnet run --no-build --launch-profile Local
-    dir: ./src/TemplateCompany.TemplateProject.BackgroundJobServer
+      - dotnet build && dotnet swagger tofile --output ClientApp/openapi-spec.json bin/Debug/net9.0/TemplateCompany.TemplateProject.Web.dll v1
 
   # ----------------------------------------------------------------------
-  # Frontend
+  # Web(Frontend)
   # ----------------------------------------------------------------------
   dev:fe:
     desc: フロントエンドサーバーを実行します
@@ -88,14 +79,74 @@ tasks:
       - task: gen-fe-apiclient
 
   # ----------------------------------------------------------------------
-  # OpenAPI Spec Generation
+  # Admin(Backend)
   # ----------------------------------------------------------------------
-  gen-spec:
-    desc: openapi-specを生成します
-    dir: ./src/TemplateCompany.TemplateProject.Web
+  dev:web:admin:
+    desc: Adminアプリを実行します
     cmds:
-      - dotnet build && dotnet swagger tofile --output ClientApp/openapi-spec.json bin/Debug/net9.0/TemplateCompany.TemplateProject.Web.dll v1
+      - dotnet watch --launch-profile Local
+    dir: ./src/TemplateCompany.TemplateProject.Admin
 
+  dev:web:admin:nobuild:
+    desc: Adminアプリをビルドせずに実行します
+    cmds:
+      - dotnet run --no-build --launch-profile Local
+    dir: ./src/TemplateCompany.TemplateProject.Admin
+
+  gen-spec:admin:
+    desc: Adminバックエンドのopenapi-specを生成します
+    dir: ./src/TemplateCompany.TemplateProject.Admin
+    cmds:
+      - dotnet build && dotnet swagger tofile --output ClientApp/openapi-spec.json bin/Debug/net9.0/TemplateCompany.TemplateProject.Admin.dll v1
+
+  # ----------------------------------------------------------------------
+  # Admin(Frontend)
+  # ----------------------------------------------------------------------
+  dev:fe:admin:
+    desc: Adminのフロントエンドサーバーを実行します
+    dir: ./src/TemplateCompany.TemplateProject.Admin/ClientApp
+    cmds:
+      - npm run dev
+
+  build:fe:admin:
+    desc: Adminのフロントエンドをビルドします
+    dir: ./src/TemplateCompany.TemplateProject.Admin/ClientApp
+    cmds:
+      - npm run build
+
+  typecheck:fe:admin:
+    desc: Adminのフロントエンドにtscによるタイプチェックを実行します
+    dir: ./src/TemplateCompany.TemplateProject.Admin/ClientApp
+    cmds:
+      - npm run typecheck
+
+  gen-fe-apiclient:admin:
+    desc: Adminのフロントエンドのapiclientを生成します
+    dir: ./src/TemplateCompany.TemplateProject.Admin/ClientApp
+    cmds:
+      - npx orval --config ./orval.config.cjs
+
+  gen-fe-apiclient:admin:all:
+    desc: Adminバックエンドのopenapi-specからAdminのフロントエンドのapiclientの生成までを行います
+    cmds:
+      - task: gen-spec
+      - task: gen-fe-apiclient:admin
+  #if (useJobWorker)
+  # ----------------------------------------------------------------------
+  # Background Job Server
+  # ----------------------------------------------------------------------
+  dev:jobserver:
+    desc: BackgroundJobServerを実行します
+    cmds:
+      - dotnet watch --launch-profile Local
+    dir: ./src/TemplateCompany.TemplateProject.BackgroundJobServer
+
+  dev:jobserver:nobuild:
+    desc: BackgroundJobServerをビルドせずに実行します
+    cmds:
+      - dotnet run --no-build --launch-profile Local
+    dir: ./src/TemplateCompany.TemplateProject.BackgroundJobServer
+  #endif
   # ----------------------------------------------------------------------
   # Migration (Entity Framework)
   # ----------------------------------------------------------------------
