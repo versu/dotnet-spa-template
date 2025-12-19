@@ -50,11 +50,13 @@ public class LoginUserUsecase(IUserQueryService userQueryService)
                 );
         }
 
-        return Result.Success<LoginResult, LoginError>(
-            new LoginResult(
-                UserId: user.UserId,
-                UserName: user.UserName,
-                Roles: [.. user.UserRoles.Select(ur => ur.Role)]
+        return await Task.FromResult(
+            Result.Success<LoginResult, LoginError>(
+                new LoginResult(
+                    UserId: user.UserId,
+                    UserName: user.UserName,
+                    Roles: [.. user.UserRoles.Select(ur => ur.Role)]
+                )
             )
         );
     }
