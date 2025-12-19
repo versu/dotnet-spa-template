@@ -190,18 +190,16 @@ tasks:
     env:
       ASPNETCORE_ENVIRONMENT: Local
 
-  migration:list:
-    desc: マイグレーションの一覧を表示します
-    dir: ./src
+  migration:rollback:
+    desc: 任意のマイグレーションまでロールバックします
     cmds:
-      - dotnet ef migrations list -p TemplateCompany.TemplateProject.Infrastructure -s TemplateCompany.TemplateProject.Web --no-build
+      - powershell ./scripts/rollback-migration/rollback-migration.ps1 -MigrationName "{{.migrationName}}" -ProjectPath "../../src/TemplateCompany.TemplateProject.Infrastructure" -StartupProject "../../src/TemplateCompany.TemplateProject.Web"
     env:
       ASPNETCORE_ENVIRONMENT: Local
 
-  migration:rollback:
-    desc: 任意のマイグレーションまでロールバックします
-    dir: ./src
+  migration:rollback:fresh:
+    desc: マイグレーションを全てロールバックして、初期状態（マイグレーションの作成・適用前の状態）に戻します
     cmds:
-      - powershell ./scripts/rollback-migration/rollback-migration.ps1 -MigrationName "{{.migrationName}}" -ProjectPath "./src/TemplateCompany.TemplateProject.Infrastructure" -StartupProject "./src/TemplateCompany.TemplateProject.Web"
+      - powershell ./scripts/rollback-migration/rollback-migration.ps1 -ProjectPath "../../src/TemplateCompany.TemplateProject.Infrastructure" -StartupProject "../../src/TemplateCompany.TemplateProject.Web" -Initialize
     env:
       ASPNETCORE_ENVIRONMENT: Local
