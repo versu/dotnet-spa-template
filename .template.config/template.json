@@ -104,35 +104,5 @@
         }
       ]
     }
-  ],
-  "postActions": [
-    {
-      "actionId": "3A7C4B45-1F5D-4A30-959A-51B88E82B5D2",
-      "description": "Setup frontend SPA template",
-      "manualInstructions": [
-        {
-          "text": "Navigate to your {ProjectName}.Web directory and run: git clone https://github.com/versu/frontend-spa-template.git ClientApp"
-        }
-      ],
-      "continueOnError": true,
-      "args": {
-        "executable": "pwsh",
-        "args": "-ExecutionPolicy Bypass -File setup-frontend.ps1"
-      }
-    },
-    {
-      "actionId": "3A7C4B45-1F5D-4A30-959A-51B88E82B5D2",
-      "description": "Setup admin frontend SPA template",
-      "manualInstructions": [
-        {
-          "text": "Navigate to your {ProjectName}.Admin directory and run: git clone https://github.com/versu/frontend-spa-template.git ClientApp"
-        }
-      ],
-      "continueOnError": true,
-      "args": {
-        "executable": "pwsh",
-        "args": "-ExecutionPolicy Bypass -File setup-admin-frontend.ps1"
-      }
-    }
   ]
 }
