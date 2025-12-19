@@ -28,7 +28,9 @@
   <ItemGroup>
     <ProjectReference Include="..\TemplateCompany.TemplateProject.Common\TemplateCompany.TemplateProject.Common.csproj" />
     <ProjectReference Include="..\TemplateCompany.TemplateProject.Domain\TemplateCompany.TemplateProject.Domain.csproj" />
+    <!-- #if (useJobWorker) -->
     <ProjectReference Include="..\TemplateCompany.TemplateProject.BackgroundJob\TemplateCompany.TemplateProject.BackgroundJob.csproj" />
+    <!-- #endif -->
     <ProjectReference Include="..\TemplateCompany.TemplateProject.Usecase\TemplateCompany.TemplateProject.Usecase.csproj" />
   </ItemGroup>
 
