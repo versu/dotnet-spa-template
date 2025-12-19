@@ -29,6 +29,8 @@ public static class DependencyInjection
             var xmlFile = $"{assembly.GetName().Name}.xml";
             var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
             options.IncludeXmlComments(xmlPath);
+            options.SupportNonNullableReferenceTypes();
+            options.NonNullableReferenceTypesAsRequired();
         });
 
         services.AddEndpointsApiExplorer();
